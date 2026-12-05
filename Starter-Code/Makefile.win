@@ -1,0 +1,29 @@
+# ============================================================
+#  Makefile.win  -  Windows / MinGW-w64 build (alternative to build.ps1)
+#
+#  Run it from the MSYS2 UCRT64 shell:
+#      C:\Users\muaza\Desktop\sohaib\.tools\msys64\ucrt64.exe
+#  then:
+#      make -f Makefile.win
+#      ./game.exe
+#
+#  The original Makefile is for Linux (it links X11 / FreeImage).
+# ============================================================
+
+CXXFLAGS = -g3 -Wall -fmessage-length=0 \
+           -Wno-class-memaccess -Wno-misleading-indentation \
+           -DFREEGLUT_STATIC -static
+
+OBJS = util.o game.o
+
+LIBS = -lfreeglut -lopengl32 -lglu32 -lgdi32 -lwinmm -luser32
+
+TARGET = game.exe
+
+$(TARGET): $(OBJS)
+	$(CXX) -o $(TARGET) $(OBJS) $(LIBS)
+
+all: $(TARGET)
+
+clean:
+	rm -f $(OBJS) $(TARGET)
